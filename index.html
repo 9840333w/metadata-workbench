@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'">
+<title>元数据工作台 · 本地</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M12.95 3.05l-1.06 1.06M4.11 11.89L3.05 12.95"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M1.8 4.3h4l1.3 1.5h7.1v6.6a1 1 0 0 1-1 1H2.8a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 16 16"><path d="M5 3.5L10 8l-5 4.5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 16 16"><path d="M10.7 2.6l2.7 2.7L5.9 12.8l-3.4.7.7-3.4Z"/><path d="M9.4 3.9l2.7 2.7"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 16 16"><path d="M4 5H2V3"/><path d="M2.6 5.2A5.4 5.4 0 1 1 2.8 11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1"/><path d="M5.5 7V5.3a2.5 2.5 0 0 1 5 0V7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 16 16"><path d="M8 2.2l6 11H2Z"/><path d="M8 6.2v3M8 11.4v.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M2.8 8.4l3.2 3.2 7.2-7.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.6V8l2.4 1.6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 16 16"><rect x="2.4" y="3.4" width="11.2" height="10.2" rx="1"/><path d="M2.4 6.4h11.2M5.4 1.8v3.2M10.6 1.8v3.2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 16 16"><path d="M5.6 4.2L1.8 8l3.8 3.8M10.4 4.2L14.2 8l-3.8 3.8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.8 4.4h10.4M6 4.4V2.8h4v1.6M4 4.4l.6 8.2h6.8l.6-8.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 16 16"><path d="M8 1.8l5 1.8v4.2c0 3-2.2 5.2-5 6.4-2.8-1.2-5-3.4-5-6.4V3.6Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 16 16"><path d="M2.6 2.6h8.2l2.6 2.6v8.2H2.6Z"/><path d="M5 2.6v4h6v-4M5 13.4V9h6v4.4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M3.6 1.8h5.2l3.6 3.6v8.8H3.6Z"/><path d="M8.8 1.8v3.6h3.6"/></symbol>
+</svg>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 20 20"><path d="M3 5.5h14M3 10h9M3 14.5h12"/><rect x="1.5" y="1.5" width="17" height="17" rx="2"/></svg>
+      </span>
+      <span class="brand-name">元数据工作台</span>
+      <span class="brand-tag">LOCAL</span>
+    </div>
+
+    <div class="topbar-mid">
+      <span class="ws-label">工作区</span>
+      <span class="ws-name" id="wsName">未命名 · 4 个文件</span>
+    </div>
+
+    <div class="topbar-actions">
+      <label class="search" for="globalSearch">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <input id="globalSearch" type="text" placeholder="搜索字段名或值" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+      <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">
+        <svg class="ico ico-sun"><use href="#i-sun"/></svg>
+        <svg class="ico ico-moon"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+
+    <aside class="sidebar">
+      <div class="side-head">
+        <span class="side-title">文件队列</span>
+        <span class="side-count" id="fileCount">0</span>
+        <button class="icon-btn tiny" id="sideAddBtn" title="添加文件" aria-label="添加文件">
+          <svg class="ico"><use href="#i-plus"/></svg>
+        </button>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <svg class="ico"><use href="#i-folder"/></svg>
+        <div class="dz-title">拖入文件或文件夹</div>
+        <div class="dz-sub">本地解析 · 不上传 · 不联网</div>
+      </div>
+
+      <div class="file-list" id="fileList"></div>
+
+      <div class="side-foot">
+        <button class="link-btn" id="selectAllBtn">全选</button>
+        <button class="link-btn" id="clearSelBtn">取消选择</button>
+        <span class="grow"></span>
+        <button class="link-btn danger" id="removeBtn">移除</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="doc-head">
+        <div class="dh-top">
+          <div class="dh-title">
+            <div class="dh-kicker" id="docKicker">—</div>
+            <h1 id="docName">—</h1>
+            <div class="dh-meta" id="docMeta"></div>
+          </div>
+          <div class="dh-actions">
+            <button class="btn btn-quiet" id="undoBtn" title="撤销最近一次字段修改 (Ctrl+Z)">
+              <svg class="ico"><use href="#i-undo"/></svg>撤销一步
+            </button>
+            <button class="btn btn-quiet" id="revertAllBtn">还原全部</button>
+          </div>
+        </div>
+
+        <div class="risk-strip" id="riskStrip"></div>
+
+        <div class="views">
+          <nav class="tabs" id="viewTabs" role="tablist">
+            <button class="tab is-active" data-view="fields" role="tab">字段编辑</button>
+            <button class="tab" data-view="timeline" role="tab">时间对照</button>
+            <button class="tab" data-view="structure" role="tab">原始结构</button>
+          </nav>
+          <div class="filters" id="filters">
+            <button class="filter is-active" data-filter="all">全部</button>
+            <button class="filter" data-filter="dirty">已修改</button>
+            <button class="filter" data-filter="risk">含风险</button>
+            <button class="filter" data-filter="editable">可编辑</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-scroll" id="mainScroll"></div>
+    </main>
+
+    <aside class="inspector">
+      <div class="insp-tabs" id="inspTabs">
+        <button class="insp-tab is-active" data-itab="changes">变更 <span class="count" id="changeCount">0</span></button>
+        <button class="insp-tab" data-itab="risks">风险提示 <span class="count" id="riskCount">0</span></button>
+      </div>
+
+      <div class="insp-body" id="inspBody"></div>
+
+      <div class="save-panel" id="savePanel">
+        <p class="save-warn" id="saveWarn" hidden></p>
+        <button class="btn btn-primary block" id="saveBtn">
+          <svg class="ico"><use href="#i-save"/></svg>保存并覆盖
+        </button>
+        <button class="btn block" id="saveAsBtn">另存为副本…</button>
+        <p class="save-note">仅替换元数据块，不重新编码文件内容。文件系统时间会通过系统接口一并写入。</p>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer class="statusbar">
+    <span id="statusLeft">就绪</span>
+    <span class="status-sep">·</span>
+    <span id="statusFiles">0 个文件</span>
+    <span class="grow"></span>
+    <span class="status-offline"><i></i>离线模式 · 无网络请求</span>
+    <span class="status-sep">·</span>
+    <span class="status-ver">app 1.0</span>
+  </footer>
+
+</div>
+
+<div class="modal-wrap" id="modalWrap" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">保存修改</h2>
+      <button class="icon-btn tiny" id="modalClose" aria-label="关闭">
+        <svg class="ico"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="realdata.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
