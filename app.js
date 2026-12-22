@@ -1894,7 +1894,7 @@ if (!window.api || !window.api.isElectron) {
   document.body.innerHTML = '<div style="min-height:100vh;display:grid;place-items:center;background:#1F3A32;color:#F4F0E6;font-family:system-ui,sans-serif;text-align:center;line-height:2;padding:40px">' +
     '<div><div style="font-size:18px;font-weight:600;letter-spacing:.08em">元数据工作台</div>' +
     '<div style="margin-top:10px;color:#C8D6C9">此界面需要在桌面软件中运行，不能直接用浏览器打开。</div>' +
-    '<div style="margin-top:6px;color:#9FB5A5">请双击 dist 目录下的“元数据工作台 1.0.0.exe”。</div></div></div>';
+    '<div style="margin-top:6px;color:#9FB5A5">请先安装，再从桌面快捷方式或开始菜单启动。</div></div></div>';
 } else {
   initTheme();
   initFiles();

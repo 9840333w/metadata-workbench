@@ -1,13 +1,13 @@
 {
   "name": "metadata-workbench",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "本地文件元数据工作台：查看、编辑并写回文件元数据，不改动文件正文。",
   "author": "本地工具",
   "main": "main.js",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win portable"
+    "dist": "electron-builder --win"
   },
   "dependencies": {
     "exiftool-vendored": "^39.4.0",
@@ -33,9 +33,26 @@
     "asarUnpack": [
       "node_modules/exiftool-vendored*/**/*"
     ],
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "afterPack": "build/afterPack.js",
     "win": {
-      "target": "portable",
+      "target": [
+        "nsis",
+        "zip"
+      ],
       "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "元数据工作台",
+      "deleteAppDataOnUninstall": false
     }
   }
 }
